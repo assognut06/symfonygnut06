@@ -34,6 +34,7 @@ Encore
    .addEntry('metavers_index', './assets/styles/metavers/index.css')
   .addEntry('agent_handicap_index', './assets/styles/agent_handicap/index.css')
    .addEntry('contact_index', './assets/styles/contact/index.css')
+   .addEntry('newsletter_confirmation', './assets/styles/newsletter/confirmation.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
