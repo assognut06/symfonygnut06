@@ -1,0 +1,9 @@
+/* Page presse/index.html.twig */
+
+.presse-video-wrapper {
+	max-width: 900px;
+}
+
+.btn-outline-gradient:hover {
+	color: white !important;
+}
