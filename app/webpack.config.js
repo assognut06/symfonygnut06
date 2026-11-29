@@ -32,6 +32,7 @@ Encore
    .addEntry('tih_search', './assets/tih_search.js')
    .addEntry('presse_index', './assets/styles/presse/index.css')
    .addEntry('metavers_index', './assets/styles/metavers/index.css')
+  .addEntry('agent_handicap_index', './assets/styles/agent_handicap/index.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
