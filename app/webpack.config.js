@@ -38,6 +38,7 @@ Encore
    .addEntry('tooltip_index', './assets/styles/tooltip/index.css')
    .addEntry('innova_index', './assets/styles/innova/index.css')
    .addEntry('don_casque_list', './assets/styles/don_casque/list.css')
+   .addEntry('gnut06_participe_ala_journee_nationale_des_aidants_index', './assets/styles/gnut06_participe_ala_journee_nationale_des_aidants/index.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
