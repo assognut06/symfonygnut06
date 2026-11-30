@@ -1,0 +1,14 @@
+/* Page admin_donateur/donateurs.html.twig */
+
+.admin_donateur-filters {
+    width: 400px;
+}
+
+.admin_donateur-search {
+    width: 370px;
+}
+
+.admin_donateur-table-wrapper {
+    width: 98%;
+    margin: auto;
+}

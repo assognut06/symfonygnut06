@@ -52,6 +52,7 @@ Encore
    .addEntry('profil_edit_picture', './assets/styles/profil/edit_picture.css')
    .addEntry('admin_admin_tih_index', './assets/styles/admin/admin_tih/index.css')
    .addEntry('admin_benevole_form', './assets/styles/admin_benevole/form.css')
+   .addEntry('admin_donateur_donateurs', './assets/styles/admin_donateur/donateurs.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
