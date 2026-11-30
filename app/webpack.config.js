@@ -41,6 +41,7 @@ Encore
    .addEntry('gnut06_participe_ala_journee_nationale_des_aidants_index', './assets/styles/gnut06_participe_ala_journee_nationale_des_aidants/index.css')
    .addEntry('benevole_jna_index', './assets/styles/benevole_jna/index.css')
    .addEntry('digital_consulting_index', './assets/styles/digital_consulting/index.css')
+   .addEntry('a_propos_index', './assets/styles/a_propos/index.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
