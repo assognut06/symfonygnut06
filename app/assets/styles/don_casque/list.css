@@ -1,0 +1,15 @@
+/* Page don_casque/list.html.twig */
+
+.don-casque-thanks {
+    background-color: #f0f8ff;
+    border-radius: 12px;
+}
+
+.don-casque-thanks-title {
+    color: #007bff !important;
+}
+
+.don-casque-thanks-text {
+    font-size: 1.1rem;
+    color: #333;
+}

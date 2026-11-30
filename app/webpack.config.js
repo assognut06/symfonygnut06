@@ -37,6 +37,7 @@ Encore
    .addEntry('newsletter_confirmation', './assets/styles/newsletter/confirmation.css')
    .addEntry('tooltip_index', './assets/styles/tooltip/index.css')
    .addEntry('innova_index', './assets/styles/innova/index.css')
+   .addEntry('don_casque_list', './assets/styles/don_casque/list.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
