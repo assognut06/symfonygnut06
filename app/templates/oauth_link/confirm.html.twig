@@ -2,8 +2,13 @@
 
 {% block title %}Confirmer la liaison OAuth - GNUT 06{% endblock %}
 
+{% block stylesheets %}
+	{{ parent() }}
+	{{ encore_entry_link_tags('oauth_link_confirm') }}
+{% endblock %}
+
 {% block body %}
-    <main class="container py-5" style="max-width: 560px">
+    <main class="container py-5 oauth-link-container">
         <h1 class="h3">Confirmer la liaison</h1>
         <p>Vous allez lier {{ identity.provider.value == 'google' ? 'Google' : 'Microsoft' }} à votre compte. Cette opération permettra de vous connecter avec ce fournisseur.</p>
         <div class="d-flex gap-2">
