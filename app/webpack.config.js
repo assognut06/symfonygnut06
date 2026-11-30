@@ -49,6 +49,7 @@ Encore
    .addEntry('hand_3d_index', './assets/styles/hand_3d/index.css')
    .addEntry('oauth_link_confirm', './assets/styles/oauth_link/confirm.css')
    .addEntry('asso_recommander_index', './assets/styles/asso_recommander/index.css')
+   .addEntry('admin_entreprise_new', './assets/styles/admin_entreprise/new.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
