@@ -42,6 +42,7 @@ Encore
    .addEntry('benevole_jna_index', './assets/styles/benevole_jna/index.css')
    .addEntry('digital_consulting_index', './assets/styles/digital_consulting/index.css')
    .addEntry('a_propos_index', './assets/styles/a_propos/index.css')
+   .addEntry('hand_3d_viewer', './assets/styles/hand_3d/viewer.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
