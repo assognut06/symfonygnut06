@@ -4,6 +4,11 @@
 
 {% block title %}{{ edit ? 'Modifier' : 'Ajouter' }} un Bénévole{% endblock %}
 
+{% block stylesheets %}
+	{{ parent() }}
+	{{ encore_entry_link_tags('admin_benevole_form') }}
+{% endblock %}
+
 {% block body %}
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -14,7 +19,7 @@
                 {{ form_start(form, {'attr': {'onsubmit': 'return validateRecaptcha("societe");'}}) }}
                 
                     <h4 class="text-center mb-4 text-primary">Merci de saisir les informations du bénévole/stagiaire</h4>
-                    <p><span class="text-danger">*</span> <span style="color: grey;">: champ obligatoire</span></p>
+                    <p><span class="text-danger">*</span> <span class="admin_benevole-required-hint">: champ obligatoire</span></p>
 
                     <div class="mb-3">{{ form_widget(form.type) }}</div>
                     <div class="mb-3">{{ form_widget(form.civilite) }}</div>
