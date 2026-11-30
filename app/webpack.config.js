@@ -47,7 +47,6 @@ Encore
    .addEntry('nice_fete_sa_rentree_index', './assets/styles/nice_fete_sa_rentree/index.css')
    .addEntry('hand_3d_gallery', './assets/styles/hand_3d/gallery.css')
    .addEntry('hand_3d_index', './assets/styles/hand_3d/index.css')
-   .addEntry('oauth_link_confirm', './assets/styles/oauth_link/confirm.css')
    .addEntry('asso_recommander_index', './assets/styles/asso_recommander/index.css')
    .addEntry('admin_entreprise_new', './assets/styles/admin_entreprise/new.css')
    .addEntry('profil_edit_picture', './assets/styles/profil/edit_picture.css')
