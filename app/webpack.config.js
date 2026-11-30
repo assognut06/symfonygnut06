@@ -44,6 +44,7 @@ Encore
    .addEntry('a_propos_index', './assets/styles/a_propos/index.css')
    .addEntry('hand_3d_viewer', './assets/styles/hand_3d/viewer.css')
    .addEntry('home_index', './assets/styles/home/index.css')
+   .addEntry('nice_fete_sa_rentree_index', './assets/styles/nice_fete_sa_rentree/index.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
