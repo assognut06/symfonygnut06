@@ -46,6 +46,7 @@ Encore
    .addEntry('home_index', './assets/styles/home/index.css')
    .addEntry('nice_fete_sa_rentree_index', './assets/styles/nice_fete_sa_rentree/index.css')
    .addEntry('hand_3d_gallery', './assets/styles/hand_3d/gallery.css')
+   .addEntry('hand_3d_index', './assets/styles/hand_3d/index.css')
    .enableVersioning() // Active le versionnement
    
    // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
