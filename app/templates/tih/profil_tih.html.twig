@@ -11,10 +11,6 @@
     <div class="alert alert-danger shadow-sm" role="alert">{{ message }}</div>
 {% endfor %}
 
-{% if tih.removed %}
-    <div class="alert alert-secondary" role="status">Votre profil TIH est supprimé. Votre compte est conservé. Vous pouvez soumettre une nouvelle demande, qui sera examinée par un administrateur.</div>
-{% endif %}
-
 {% if form is defined and form is not null %}
     {% if demoMode|default(false) %}
         <div class="container w-75 alert alert-danger border-danger text-center fw-bold" role="alert">
@@ -153,7 +149,7 @@
             {% endif %}
         </div>
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-success px-4">{{ demoMode|default(false) ? 'Proposer ce profil fictif' : (tih.removed ? 'Soumettre une nouvelle demande' : 'Enregistrer') }}</button>
+            <button type="submit" class="btn btn-success px-4">{{ demoMode|default(false) ? 'Proposer ce profil fictif' : 'Enregistrer' }}</button>
         </div>
         {{ form_end(form) }}
     </div>
@@ -209,16 +205,12 @@
             </div>
         </div>
         <div class="text-center mt-4">
-            {% if tih.removed %}
-                <a href="{{ path('espace_tih', {'reapply': '1'}) }}" class="btn btn-primary">Préparer une nouvelle demande</a>
-            {% else %}
-                <a href="{{ path('espace_tih', {'edit': '1'}) }}" class="btn btn-secondary">Modifier mes infos</a>
-            {% endif %}
+            <a href="{{ path('espace_tih', {'edit': '1'}) }}" class="btn btn-secondary">Modifier mes infos</a>
         </div>
     </div>
 {% endif %}
 
-{% if not demoMode|default(false) %}<div class="text-center my-4">
+{% if not demoMode|default(false) %}
 {% if tih.id %}
     <section id="tih-history" class="container shadow p-4 rounded bg-white mt-4" aria-labelledby="tih-history-title">
         <h2 class="h4 mb-3" id="tih-history-title">Historique de la candidature</h2>
@@ -272,7 +264,8 @@
 
 <div class="text-center my-4">
     <a href="{{ path('app_logout') }}" class="btn btn-danger text-white">Se déconnecter</a>
-</div>{% endif %}
+</div>
+{% endif %}
 
 <!-- Modal des modèles d'attestation -->
 <div class="modal fade" id="modalModelesAttestation" tabindex="-1" aria-labelledby="modalModelesAttestationLabel" aria-hidden="true">
