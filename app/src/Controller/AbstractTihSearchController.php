@@ -35,12 +35,11 @@ abstract class AbstractTihSearchController extends AbstractController
     /**
      * @return array<string, mixed>
      */
-    protected function getSearchViewData(Request $request, string $detailRoute, string $profileKind): array
+    protected function getSearchViewData(Request $request, string $detailRoute): array
     {
         $page = max(1, (int) $request->query->get('page', 1));
         $queryParams = $request->query->all();
         $filters = [
-            'profileKind' => $profileKind,
             'skills' => array_filter(array_map('intval', (array) ($queryParams['skills'] ?? []))),
             'regions' => array_filter((array) ($queryParams['regions'] ?? [])),
             'departements' => array_filter((array) ($queryParams['departements'] ?? [])),
@@ -111,14 +110,14 @@ abstract class AbstractTihSearchController extends AbstractController
         ];
     }
 
-    protected function getTihDetailsViewModel(TihRepository $tihRepository, int $id, string $profileKind): TihDetailsViewModel
+    protected function getTihDetailsViewModel(TihRepository $tihRepository, int $id): TihDetailsViewModel
     {
-        return TihDetailsViewModel::fromEntity($this->getValidatedTih($tihRepository, $id, $profileKind));
+        return TihDetailsViewModel::fromEntity($this->getValidatedTih($tihRepository, $id));
     }
 
-    protected function createPublicCvResponse(TihRepository $tihRepository, int $id, string $profileKind): BinaryFileResponse
+    protected function createPublicCvResponse(TihRepository $tihRepository, int $id): BinaryFileResponse
     {
-        $tih = $this->getValidatedTih($tihRepository, $id, $profileKind);
+        $tih = $this->getValidatedTih($tihRepository, $id);
 
         if (!$tih->getCv()) {
             throw $this->createNotFoundException('CV introuvable.');
@@ -132,9 +131,9 @@ abstract class AbstractTihSearchController extends AbstractController
         );
     }
 
-    protected function createPublicAttestationResponse(TihRepository $tihRepository, int $id, string $profileKind): BinaryFileResponse
+    protected function createPublicAttestationResponse(TihRepository $tihRepository, int $id): BinaryFileResponse
     {
-        $tih = $this->getValidatedTih($tihRepository, $id, $profileKind);
+        $tih = $this->getValidatedTih($tihRepository, $id);
 
         if (!$tih->getAttestationTih()) {
             throw $this->createNotFoundException('Attestation introuvable.');
@@ -151,9 +150,9 @@ abstract class AbstractTihSearchController extends AbstractController
     /**
      * @return array<string, mixed>|Response
      */
-    protected function handleContactRequest(Request $request, TihRepository $tihRepository, int $id, string $detailsRoute, string $profileKind): array|Response
+    protected function handleContactRequest(Request $request, TihRepository $tihRepository, int $id, string $detailsRoute): array|Response
     {
-        $tih = $this->getValidatedTih($tihRepository, $id, $profileKind);
+        $tih = $this->getValidatedTih($tihRepository, $id);
         $tihViewModel = TihContactViewModel::fromEntity($tih);
         $form = $this->createForm(TihContactType::class);
         $form->handleRequest($request);
@@ -203,9 +202,9 @@ abstract class AbstractTihSearchController extends AbstractController
         return $profiles;
     }
 
-    protected function getValidatedTih(TihRepository $tihRepository, int $id, string $profileKind): Tih
+    private function getValidatedTih(TihRepository $tihRepository, int $id): Tih
     {
-        $tih = $tihRepository->findValidatedById($id, $profileKind);
+        $tih = $tihRepository->findValidatedById($id);
 
         if (!$tih) {
             throw $this->createNotFoundException('TIH non trouvé.');
