@@ -218,7 +218,7 @@
     </div>
 {% endif %}
 
-{% if not demoMode|default(false) %}<div class="text-center my-4">
+{% if not demoMode|default(false) %}
 {% if tih.id %}
     <section id="tih-history" class="container shadow p-4 rounded bg-white mt-4" aria-labelledby="tih-history-title">
         <h2 class="h4 mb-3" id="tih-history-title">Historique de la candidature</h2>
@@ -272,7 +272,8 @@
 
 <div class="text-center my-4">
     <a href="{{ path('app_logout') }}" class="btn btn-danger text-white">Se déconnecter</a>
-</div>{% endif %}
+</div>
+{% endif %}
 
 <!-- Modal des modèles d'attestation -->
 <div class="modal fade" id="modalModelesAttestation" tabindex="-1" aria-labelledby="modalModelesAttestationLabel" aria-hidden="true">
