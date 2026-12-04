@@ -1,0 +1,201 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Missions disponibles | GNUT 06{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/public_mission.css') }}">
+{% endblock %}
+
+{% block body %}
+{% set modalityLabels = {'distance': 'À distance', 'sur_place': 'Sur place', 'hybride': 'Hybride'} %}
+{% set unitLabels = {'heure': '/ heure', 'jour': '/ jour', 'forfait': 'au forfait'} %}
+
+<main class="pm-page">
+    <div class="pm-container">
+        <section class="pm-hero" aria-labelledby="pm-heading">
+            <div class="pm-eyebrow"><i class="bi bi-briefcase" aria-hidden="true"></i> Opportunités pour les indépendants</div>
+            <div class="pm-hero-grid">
+                <div>
+                    <h1 id="pm-heading">Découvrez les missions <span>qui vous correspondent.</span></h1>
+                    <p>Consultez les missions publiées par les entreprises partenaires de GNUT06. Toutes les annonces présentées ici sont accessibles sans compte.</p>
+                </div>
+                <div class="pm-hero-counter" aria-label="Nombre total de missions disponibles">
+                    <strong>{{ total }}</strong>
+                    <span>mission{{ total > 1 ? 's' : '' }} disponible{{ total > 1 ? 's' : '' }}</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="pm-main-grid">
+            <aside class="pm-filters" aria-labelledby="pm-filter-heading">
+                <div class="pm-panel-header">
+                    <h3 id="pm-filter-heading"><i class="bi bi-sliders2" aria-hidden="true"></i> Affiner la recherche</h3>
+                    <a href="{{ path('public_mission_index') }}" class="pm-clear-link">Réinitialiser</a>
+                </div>
+
+                <form method="get" action="{{ path('public_mission_index') }}" class="pm-filter-form">
+                    <div class="pm-field">
+                        <label for="pm-search">Mots-clés</label>
+                        <div class="pm-input-icon">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" id="pm-search" name="q" value="{{ filters.q }}" maxlength="100" placeholder="Ex. : développeur, design...">
+                        </div>
+                    </div>
+
+                    <fieldset class="pm-fieldset">
+                        <legend>Modalité</legend>
+                        {% for value, label in modalityLabels %}
+                            <label class="pm-checkbox">
+                                <input type="checkbox" name="modalites[]" value="{{ value }}" {{ value in filters.modalites ? 'checked' : '' }}>
+                                <span>{{ label }}</span>
+                            </label>
+                        {% endfor %}
+                    </fieldset>
+
+                    {% if availableDomains is not empty %}
+                        <fieldset class="pm-fieldset">
+                            <legend>Domaine professionnel</legend>
+                            <div class="pm-checkbox-list">
+                                {% for domain in availableDomains %}
+                                    <label class="pm-checkbox">
+                                        <input type="checkbox" name="domaines[]" value="{{ domain }}" {{ domain in filters.domaines ? 'checked' : '' }}>
+                                        <span>{{ domain }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                    {% endif %}
+
+                    {% if availableZones is not empty %}
+                        <fieldset class="pm-fieldset">
+                            <legend>Région ou département</legend>
+                            <div class="pm-checkbox-list">
+                                {% for zone in availableZones %}
+                                    <label class="pm-checkbox">
+                                        <input type="checkbox" name="zones[]" value="{{ zone }}" {{ zone in filters.zones ? 'checked' : '' }}>
+                                        <span>{{ zone }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                    {% endif %}
+
+                    {% if availableCompetences is not empty %}
+                        <fieldset class="pm-fieldset">
+                            <legend>Compétences</legend>
+                            <div class="pm-checkbox-list">
+                                {% for competence in availableCompetences %}
+                                    <label class="pm-checkbox">
+                                        <input type="checkbox" name="competences[]" value="{{ competence.id }}" {{ competence.id in filters.competences ? 'checked' : '' }}>
+                                        <span>{{ competence.label }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                    {% endif %}
+
+                    <div class="pm-field">
+                        <label for="pm-date">Début souhaité à partir du</label>
+                        <input type="date" id="pm-date" name="dateDebut" value="{{ filters.dateDebut }}">
+                    </div>
+
+                    <div class="pm-field">
+                        <label for="pm-sort">Trier par</label>
+                        <select id="pm-sort" name="tri">
+                            <option value="publication" {{ filters.tri == 'publication' ? 'selected' : '' }}>Publication la plus récente</option>
+                            <option value="date_limite" {{ filters.tri == 'date_limite' ? 'selected' : '' }}>Date limite la plus proche</option>
+                        </select>
+                    </div>
+
+                    <button class="pm-button pm-button-primary pm-button-full" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Rechercher des missions</button>
+                </form>
+            </aside>
+
+            <section class="pm-results" aria-labelledby="pm-results-heading">
+                <div class="pm-results-heading">
+                    <div>
+                        <span class="pm-mini-title">Annonces disponibles</span>
+                        <h2 id="pm-results-heading">Missions publiées</h2>
+                    </div>
+                    <p role="status" aria-live="polite">{{ total }} résultat{{ total > 1 ? 's' : '' }} · Page {{ page }} sur {{ totalPages }}</p>
+                </div>
+
+                {% if missions is empty %}
+                    <div class="pm-empty">
+                        <div class="pm-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+                        <h3>Aucune mission trouvée</h3>
+                        <p>Aucune annonce publique ne correspond à ces critères. Vous pouvez ajuster votre recherche ou supprimer les filtres.</p>
+                        <a class="pm-button pm-button-secondary" href="{{ path('public_mission_index') }}">Afficher toutes les missions</a>
+                    </div>
+                {% else %}
+                    <div class="pm-card-list">
+                        {% for mission in missions %}
+                            <article class="pm-mission-card">
+                                <div class="pm-card-top">
+                                    <div class="pm-card-company"><span class="pm-company-icon"><i class="bi bi-building" aria-hidden="true"></i></span>{{ mission.raisonSociale }}</div>
+                                    <span class="pm-status"><i class="bi bi-circle-fill" aria-hidden="true"></i> Ouverte</span>
+                                </div>
+                                <h3><a href="{{ path('public_mission_show', {id: mission.id}) }}">{{ mission.titre }}</a></h3>
+                                <p class="pm-card-excerpt">{{ mission.description|default('')|striptags|slice(0, 205) }}{% if mission.description|default('')|length > 205 %}…{% endif %}</p>
+                                <div class="pm-card-tags">
+                                    {% for skill in mission.competences|slice(0, 4) %}
+                                        <span class="pm-tag">{{ skill.label }}</span>
+                                    {% endfor %}
+                                    {% if mission.competences|length > 4 %}
+                                        <span class="pm-tag pm-tag-muted">+{{ mission.competences|length - 4 }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="pm-card-facts">
+                                    {% if mission.zone %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ mission.zone }}</span>{% endif %}
+                                    {% if mission.modalite %}<span><i class="bi bi-laptop" aria-hidden="true"></i> {{ modalityLabels[mission.modalite] ?? mission.modalite }}</span>{% endif %}
+                                    {% if mission.domaine %}<span><i class="bi bi-grid" aria-hidden="true"></i> {{ mission.domaine }}</span>{% endif %}
+                                    {% if mission.dateLimiteReponse %}<span><i class="bi bi-calendar-event" aria-hidden="true"></i> Réponse avant le {{ mission.dateLimiteReponse|date('d/m/Y') }}</span>{% endif %}
+                                </div>
+                                <div class="pm-card-footer">
+                                    <div class="pm-card-price">
+                                        {% if mission.budgetMin is not null or mission.budgetMax is not null %}
+                                            <span>Tarif indicatif</span>
+                                            <strong>
+                                                {% if mission.budgetMin is not null and mission.budgetMax is not null %}
+                                                    {{ mission.budgetMin|number_format(2, ',', ' ') }} – {{ mission.budgetMax|number_format(2, ',', ' ') }} €
+                                                {% elseif mission.budgetMin is not null %}
+                                                    Dès {{ mission.budgetMin|number_format(2, ',', ' ') }} €
+                                                {% else %}
+                                                    Jusqu'à {{ mission.budgetMax|number_format(2, ',', ' ') }} €
+                                                {% endif %}
+                                                <small>{{ unitLabels[mission.uniteBudget] ?? '' }}</small>
+                                            </strong>
+                                        {% else %}
+                                            <span>Tarif</span><strong>À discuter</strong>
+                                        {% endif %}
+                                    </div>
+                                    <a class="pm-button pm-button-secondary" href="{{ path('public_mission_show', {id: mission.id}) }}">Voir la mission <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if totalPages > 1 %}
+                    <nav class="pm-pagination" aria-label="Pagination des missions">
+                        {% if page > 1 %}
+                            <a href="{{ path('public_mission_index', filters|merge({page: page - 1})) }}" rel="prev" aria-label="Page précédente"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+                        {% endif %}
+                        {% for number in 1..totalPages %}
+                            {% if number == 1 or number == totalPages or (number >= page - 2 and number <= page + 2) %}
+                                <a href="{{ path('public_mission_index', filters|merge({page: number})) }}" {% if number == page %}aria-current="page"{% endif %}>{{ number }}</a>
+                            {% elseif number == 2 or number == totalPages - 1 %}
+                                <span class="pm-pagination-dots" aria-hidden="true">…</span>
+                            {% endif %}
+                        {% endfor %}
+                        {% if page < totalPages %}
+                            <a href="{{ path('public_mission_index', filters|merge({page: page + 1})) }}" rel="next" aria-label="Page suivante"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

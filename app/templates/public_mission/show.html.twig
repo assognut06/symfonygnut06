@@ -1,0 +1,367 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ mission.titre }} | Missions GNUT 06{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/public_mission.css') }}">
+{% endblock %}
+
+{% block body %}
+
+{% set modalityLabels = {
+    'distance': 'À distance',
+    'sur_place': 'Sur place',
+    'hybride': 'Hybride'
+} %}
+
+{% set unitLabels = {
+    'heure': 'par heure',
+    'jour': 'par jour',
+    'forfait': 'au forfait'
+} %}
+
+<main class="pm-page pm-detail-page">
+
+    <div class="pm-container">
+
+        <a href="{{ path('public_mission_index') }}" class="pm-back">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Retour aux missions
+        </a>
+
+        <div class="pm-detail-grid">
+
+            <div class="pm-detail-main">
+
+                <section class="pm-detail-heading">
+
+                    <div class="pm-eyebrow">
+                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                        Mission publiée
+                    </div>
+
+                    <h1>{{ mission.titre }}</h1>
+
+                    <p class="pm-detail-company">
+                        <i class="bi bi-building" aria-hidden="true"></i>
+                        {{ mission.raisonSociale }}
+                    </p>
+
+                    <div class="pm-detail-meta">
+
+                        {% if mission.zone %}
+                            <span>
+                                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                {{ mission.zone }}
+                            </span>
+                        {% endif %}
+
+                        {% if mission.modalite %}
+                            <span>
+                                <i class="bi bi-laptop" aria-hidden="true"></i>
+                                {{ modalityLabels[mission.modalite] ?? mission.modalite }}
+                            </span>
+                        {% endif %}
+
+                        {% if mission.domaine %}
+                            <span>
+                                <i class="bi bi-grid" aria-hidden="true"></i>
+                                {{ mission.domaine }}
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+                <section
+                    class="pm-detail-panel"
+                    aria-labelledby="pm-description-title"
+                >
+
+                    <h2 id="pm-description-title">
+                        <i class="bi bi-file-text" aria-hidden="true"></i>
+                        Description de la mission
+                    </h2>
+
+                    <p class="pm-description">
+                        {{ mission.description }}
+                    </p>
+
+                </section>
+
+                <section
+                    class="pm-detail-panel"
+                    aria-labelledby="pm-skills-title"
+                >
+
+                    <h2 id="pm-skills-title">
+                        <i class="bi bi-stars" aria-hidden="true"></i>
+                        Compétences recherchées
+                    </h2>
+
+                    {% if mission.competences is not empty %}
+
+                        <div class="pm-card-tags">
+
+                            {% for skill in mission.competences %}
+
+                                <span class="pm-tag">
+                                    <i class="bi bi-check2" aria-hidden="true"></i>
+                                    {{ skill.label }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="pm-muted">
+                            Aucune compétence précisée.
+                        </p>
+
+                    {% endif %}
+
+                </section>
+
+                <section
+                    class="pm-detail-panel"
+                    aria-labelledby="pm-details-title"
+                >
+
+                    <h2 id="pm-details-title">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+                        Organisation et calendrier
+                    </h2>
+
+                    <dl class="pm-information-grid">
+
+                        <div>
+                            <dt>Début souhaité</dt>
+                            <dd>
+                                {{ mission.dateDebutSouhaitee
+                                    ? mission.dateDebutSouhaitee|date('d/m/Y')
+                                    : 'À définir'
+                                }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Durée estimée</dt>
+                            <dd>
+                                {{ mission.dureeEstimee ?: 'À définir' }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Date limite de réponse</dt>
+                            <dd>
+                                {{ mission.dateLimiteReponse|date('d/m/Y') }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Modalité</dt>
+                            <dd>
+                                {{ modalityLabels[mission.modalite] ?? 'Non renseignée' }}
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                </section>
+
+            </div>
+
+            <aside
+                class="pm-detail-aside"
+                aria-label="Informations pratiques"
+            >
+
+                <div class="pm-side-panel">
+
+                    <span class="pm-mini-title">
+                        Conditions tarifaires
+                    </span>
+
+                    {% if mission.budgetMin is not null or mission.budgetMax is not null %}
+
+                        <div class="pm-big-price">
+
+                            {% if mission.budgetMin is not null and mission.budgetMax is not null %}
+
+                                {{ mission.budgetMin|number_format(2, ',', ' ') }}
+                                –
+                                {{ mission.budgetMax|number_format(2, ',', ' ') }} €
+
+                            {% elseif mission.budgetMin is not null %}
+
+                                Dès
+                                {{ mission.budgetMin|number_format(2, ',', ' ') }} €
+
+                            {% else %}
+
+                                Jusqu'à
+                                {{ mission.budgetMax|number_format(2, ',', ' ') }} €
+
+                            {% endif %}
+
+                        </div>
+
+                        <p class="pm-muted">
+                            {{ unitLabels[mission.uniteBudget] ?? 'Unité non précisée' }}
+                        </p>
+
+                    {% else %}
+
+                        <div class="pm-big-price">
+                            À discuter
+                        </div>
+
+                    {% endif %}
+
+                    <div class="pm-side-divider"></div>
+
+                    <div class="pm-side-fact">
+
+                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+
+                        <span>
+                            Date limite
+
+                            <strong>
+                                {{ mission.dateLimiteReponse|date('d/m/Y') }}
+                            </strong>
+                        </span>
+
+                    </div>
+
+                    {% if mission.publishedAt %}
+
+                        <div class="pm-side-fact">
+
+                            <i class="bi bi-clock-history" aria-hidden="true"></i>
+
+                            <span>
+                                Publiée le
+
+                                <strong>
+                                    {{ mission.publishedAt|date('d/m/Y') }}
+                                </strong>
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="pm-side-divider"></div>
+
+
+                    {# Manifestation d'intérêt : utilisateur TIH connecté #}
+
+                    {% if is_granted('ROLE_TIH') %}
+
+                        <p class="pm-side-note">
+                            Cette manifestation d'intérêt est privée.
+
+                            Votre nom professionnel, votre adresse e-mail
+                            et votre message seront transmis uniquement
+                            à l'entreprise responsable de cette mission.
+
+                            Votre téléphone ne sera transmis que si
+                            vous donnez votre accord spécifique.
+                        </p>
+
+                        <a
+                            href="{{ path('mission_interest_new', {id: mission.id}) }}"
+                            class="pm-button pm-button-primary pm-button-full"
+                        >
+
+                            <i class="bi bi-send" aria-hidden="true"></i>
+
+                            Je suis intéressé
+
+                        </a>
+
+                        <a
+                            href="{{ path('mission_interest_index') }}"
+                            class="pm-button pm-button-full"
+                        >
+
+                            <i class="bi bi-list-check" aria-hidden="true"></i>
+
+                            Mes manifestations d'intérêt
+
+                        </a>
+
+
+                    {# Manifestation d'intérêt : visiteur non connecté #}
+
+                    {% elseif not app.user %}
+
+                        <p class="pm-side-note">
+                            Cette mission vous intéresse ?
+
+                            Connectez-vous avec votre compte TIH
+                            pour envoyer une manifestation d'intérêt
+                            privée à l'entreprise.
+                        </p>
+
+                        <a
+                            href="{{ path('mission_interest_new', {id: mission.id}) }}"
+                            class="pm-button pm-button-primary pm-button-full"
+                        >
+
+                            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+
+                            Je suis intéressé
+
+                        </a>
+
+                        <p class="pm-muted">
+                            Un compte TIH est nécessaire pour répondre.
+                        </p>
+
+
+                    {# Manifestation d'intérêt : autre profil connecté #}
+
+                    {% else %}
+
+                        <p class="pm-side-note">
+
+                            <i class="bi bi-info-circle" aria-hidden="true"></i>
+
+                            La manifestation d'intérêt est réservée
+                            aux travailleurs indépendants handicapés
+                            disposant d'un profil TIH.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="pm-privacy-note">
+
+                    <i class="bi bi-shield-lock" aria-hidden="true"></i>
+
+                    Les coordonnées personnelles des entreprises
+                    et des TIH ne sont pas publiées dans cet annuaire.
+
+                    La transmission des informations professionnelles
+                    s'effectue uniquement dans le cadre d'une
+                    manifestation d'intérêt privée.
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}
