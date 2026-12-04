@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\ResetPasswordRequest;
 use App\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -57,45 +58,35 @@ class AdminUserController extends AbstractController
         ]);
     }
 
-
-    #[Route('/admin/user/promote/{id}',name: 'app_admin_user_promote',methods: ['POST'])]
+    #[Route('/admin/user/promote/{id}', name: 'app_admin_user_promote', methods: ['POST'])]
     public function promoteUser(
         Request $request,
         EntityManagerInterface $entityManager,
         int $id
     ): Response {
         $token = $request->request->getString('_token');
-    
+
         if (!$this->isCsrfTokenValid('promote_user' . $id, $token)) {
             throw $this->createAccessDeniedException(
                 'Action non autorisée.'
             );
         }
-    
+
         $user = $entityManager
             ->getRepository(User::class)
             ->find($id);
-    
+
         if (!$user instanceof User) {
             throw $this->createNotFoundException(
                 'Utilisateur introuvable.'
             );
         }
-    
-        if (!$user->isActive()) {
-            $this->addFlash(
-                'warning',
-                'Un compte inactif ne peut pas être promu ou rétrogradé.'
-            );
-    
-            return $this->redirectToRoute('app_admin_user');
-        }
-    
+
         $roles = $user->getRoles();
-    
+
         if (in_array('ROLE_ADMIN', $roles, true)) {
             $currentUser = $this->getUser();
-    
+
             if (
                 $currentUser instanceof User
                 && $currentUser->getId() === $user->getId()
@@ -104,10 +95,10 @@ class AdminUserController extends AbstractController
                     'warning',
                     'Vous ne pouvez pas retirer votre propre rôle administrateur.'
                 );
-    
+
                 return $this->redirectToRoute('app_admin_user');
             }
-    
+
             $roles = array_values(
                 array_filter(
                     $roles,
@@ -115,27 +106,26 @@ class AdminUserController extends AbstractController
                         $role !== 'ROLE_ADMIN'
                 )
             );
-    
+
             $this->addFlash(
                 'info',
                 'Utilisateur rétrogradé.'
             );
         } else {
             $roles[] = 'ROLE_ADMIN';
-    
+
             $this->addFlash(
                 'success',
                 'Utilisateur promu.'
             );
         }
-    
+
         $user->setRoles($roles);
-    
+
         $entityManager->flush();
-    
+
         return $this->redirectToRoute('app_admin_user');
     }
-
 
     #[Route(
         '/admin/user/delete/{id}',
@@ -187,79 +177,29 @@ class AdminUserController extends AbstractController
         ) {
             $this->addFlash(
                 'warning',
-                'Vous ne pouvez pas désactiver votre propre compte.'
+                'Vous ne pouvez pas supprimer votre propre compte.'
             );
 
             return $this->redirectToRoute('app_admin_user');
         }
 
-        if (!$user->isActive()) {
-            $this->addFlash(
-                'info',
-                'Cet utilisateur est déjà désactivé.'
-            );
+        $resetPasswordRequests = $entityManager
+            ->getRepository(ResetPasswordRequest::class)
+            ->findBy(['user' => $id]);
 
-            return $this->redirectToRoute('app_admin_user');
+        foreach ($resetPasswordRequests as $resetRequest) {
+            $entityManager->remove($resetRequest);
         }
 
-        $user->setActive(false);
+        $entityManager->remove($user);
 
         $entityManager->flush();
 
         $this->addFlash(
             'success',
-            'Le compte utilisateur a été désactivé avec succès.'
+            'Le compte utilisateur a été supprimé avec succès.'
         );
 
-        return $this->redirectToRoute('app_admin_user');
-    }
-
-    #[Route(
-        '/admin/user/reactivate/{id}',
-        name: 'app_admin_user_reactivate',
-        methods: ['POST']
-    )]
-    public function reactivateUser(
-        Request $request,
-        EntityManagerInterface $entityManager,
-        int $id
-    ): Response {
-        $token = $request->request->getString('_token');
-    
-        if (!$this->isCsrfTokenValid('reactivate' . $id, $token)) {
-            throw $this->createAccessDeniedException(
-                'Action non autorisée.'
-            );
-        }
-    
-        $user = $entityManager
-            ->getRepository(User::class)
-            ->find($id);
-    
-        if (!$user instanceof User) {
-            throw $this->createNotFoundException(
-                'Utilisateur introuvable.'
-            );
-        }
-    
-        if ($user->isActive()) {
-            $this->addFlash(
-                'info',
-                'Ce compte est déjà actif.'
-            );
-    
-            return $this->redirectToRoute('app_admin_user');
-        }
-    
-        $user->setActive(true);
-    
-        $entityManager->flush();
-    
-        $this->addFlash(
-            'success',
-            'Le compte utilisateur a été réactivé.'
-        );
-    
         return $this->redirectToRoute('app_admin_user');
     }
 }

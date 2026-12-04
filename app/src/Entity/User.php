@@ -11,13 +11,12 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Constraints\PasswordStrength;
-use Symfony\Component\Security\Core\User\EquatableInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cet email')]
 #[ORM\HasLifecycleCallbacks]
-class User implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -39,13 +38,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
 
     #[ORM\Column]
     private bool $isVerified = false;
-
-    #[ORM\Column(
-        name: 'is_active',
-        type: Types::BOOLEAN,
-        options: ['default' => true]
-    )]
-    private bool $isActive = true;
 
     #[ORM\OneToOne(mappedBy: 'user', targetEntity: Tih::class, cascade: ['persist', 'remove'])]
     private ?Tih $tih = null;
@@ -144,18 +136,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         return $this;
     }
 
-    public function isActive(): bool
-    {
-        return $this->isActive;
-    }
-
-    public function setActive(bool $isActive): static
-    {
-        $this->isActive = $isActive;
-
-        return $this;
-    }
-
     public function getProfilePicture(): ?string
     {
         return $this->profilePicture;
@@ -230,32 +210,5 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         $this->tih = $tih;
 
         return $this;
-    }
-
-    public function isEqualTo(UserInterface $user): bool
-    {
-        if (!$user instanceof self) {
-            return false;
-        }
-    
-        if (!$this->isActive() || !$user->isActive()) {
-            return false;
-        }
-    
-        if ($this->getUserIdentifier() !== $user->getUserIdentifier()) {
-            return false;
-        }
-    
-        if ($this->getPassword() !== $user->getPassword()) {
-            return false;
-        }
-    
-        $currentRoles = $this->getRoles();
-        $refreshedRoles = $user->getRoles();
-    
-        sort($currentRoles);
-        sort($refreshedRoles);
-    
-        return $currentRoles === $refreshedRoles;
     }
 }

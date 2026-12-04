@@ -19,15 +19,6 @@ class VerifiedEmailUserChecker implements UserCheckerInterface
 
     public function checkPreAuth(UserInterface $user): void
     {
-        if (!$user instanceof User) {
-            return;
-        }
-
-        if (!$user->isActive()) {
-            throw new CustomUserMessageAccountStatusException(
-                'Votre compte a été désactivé. Contactez un administrateur.'
-            );
-        }
     }
 
     public function checkPostAuth(UserInterface $user): void
