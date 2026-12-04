@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes manifestations d'intérêt | GNUT 06{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/mission_interest.css') }}">
+{% endblock %}
+
+{% block body %}
+<main class="mi-page">
+    <div class="mi-container">
+        <a class="mi-back" href="{{ path('public_mission_index') }}">← Revenir aux missions publiques</a>
+        <div class="mi-hero">
+            <span class="mi-eyebrow">Espace TIH</span>
+            <h1>Mes manifestations d'intérêt</h1>
+            <p>Suivez les réponses transmises aux entreprises. Vous pouvez retirer un intérêt actif à tout moment.</p>
+        </div>
+
+        {% for type in ['success', 'warning', 'info'] %}
+            {% for message in app.flashes(type) %}<div class="mi-alert mi-alert-{{ type }}" role="status">{{ message }}</div>{% endfor %}
+        {% endfor %}
+
+        {% if interests is empty %}
+            <div class="mi-panel mi-empty">
+                <h2>Vous n'avez encore manifesté aucun intérêt.</h2>
+                <p>Consultez les missions publiées et sélectionnez une prestation qui vous correspond.</p>
+                <a class="mi-button mi-button-primary" href="{{ path('public_mission_index') }}">Découvrir les missions</a>
+            </div>
+        {% else %}
+            <div class="mi-list">
+                {% for interest in interests %}
+                    <article class="mi-panel mi-interest-card">
+                        <div class="mi-interest-top">
+                            <div>
+                                <span class="mi-tag {{ interest.active ? 'mi-tag-active' : 'mi-tag-withdrawn' }}">{{ interest.active ? 'Intérêt actif' : 'Intérêt retiré' }}</span>
+                                <h2>{{ interest.mission.titre ?: 'Mission sans titre' }}</h2>
+                                <p>Entreprise : {{ interest.mission.compteEntreprise.raisonSociale }}</p>
+                                <p>Transmis le {{ interest.submittedAt|date('d/m/Y à H:i') }}</p>
+                                {% if interest.withdrawnAt %}<p>Retiré le {{ interest.withdrawnAt|date('d/m/Y à H:i') }}</p>{% endif %}
+                            </div>
+                        </div>
+                        {% if interest.active %}
+                            <p class="mi-message">{{ interest.message }}</p>
+                            <form method="post" action="{{ path('mission_interest_withdraw', {id: interest.id}) }}" onsubmit="return confirm('Retirer votre intérêt ? L’entreprise ne pourra plus consulter vos coordonnées ni votre message depuis GNUT06.')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('interest_withdraw_' ~ interest.id) }}">
+                                <button class="mi-button mi-button-danger" type="submit">Retirer mon intérêt</button>
+                            </form>
+                        {% else %}
+                            <p class="mi-help">Cette réponse n'est plus consultable par l'entreprise.</p>
+                            {% if interest.mission.publiclyVisible %}
+                                <a class="mi-button mi-button-secondary" href="{{ path('mission_interest_new', {id: interest.mission.id}) }}">Manifester à nouveau mon intérêt</a>
+                            {% endif %}
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

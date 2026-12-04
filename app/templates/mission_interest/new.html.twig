@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manifester mon intérêt | GNUT 06{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/mission_interest.css') }}">
+{% endblock %}
+
+{% block body %}
+<main class="mi-page">
+    <div class="mi-container">
+        <a href="{{ path('public_mission_show', {id: mission.id}) }}" class="mi-back">← Retour à la mission</a>
+        <div class="mi-hero">
+            <span class="mi-eyebrow">Espace TIH · Transmission privée</span>
+            <h1>Je suis intéressé par cette mission</h1>
+            <p>Votre réponse n'apparaîtra jamais dans l'annuaire public. Elle sera visible uniquement par l'entreprise concernée, tant que votre intérêt est actif.</p>
+        </div>
+
+        {% for message in app.flashes('warning') %}<div class="mi-alert mi-alert-warning" role="alert">{{ message }}</div>{% endfor %}
+        <div class="mi-grid">
+            <section class="mi-panel">
+                <h2>Votre manifestation d'intérêt</h2>
+                <div class="mi-mission-card">
+                    <span class="mi-tag">Mission publiée</span>
+                    <h3>{{ mission.titre }}</h3>
+                    <p>Destinataire : <strong>{{ mission.compteEntreprise.raisonSociale }}</strong></p>
+                    <p>Réponse avant le {{ mission.dateLimiteReponse|date('d/m/Y') }}</p>
+                </div>
+
+                {{ form_start(form, {attr: {class: 'mi-form'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="mi-field">
+                        {{ form_label(form.message) }}
+                        {{ form_widget(form.message, {attr: {class: 'mi-textarea'}}) }}
+                        {{ form_errors(form.message) }}
+                        <p class="mi-help">1 000 caractères maximum. Ne transmettez aucun justificatif de handicap, dossier médical ni pièce jointe.</p>
+                    </div>
+                    <div class="mi-checkbox-row">
+                        {{ form_widget(form.sharePhone) }}
+                        {{ form_label(form.sharePhone) }}
+                        {{ form_errors(form.sharePhone) }}
+                        {% if not professionalPhone %}<p class="mi-help">Aucun téléphone professionnel n'est renseigné dans votre profil TIH.</p>{% endif %}
+                    </div>
+                    <div class="mi-checkbox-row mi-consent">
+                        {{ form_widget(form.agreeToTransmit) }}
+                        {{ form_label(form.agreeToTransmit) }}
+                        {{ form_errors(form.agreeToTransmit) }}
+                    </div>
+                    <p class="mi-help">En confirmant, vous autorisez uniquement cette transmission pour la mission ci-dessus. Il ne s'agit pas d'une autorisation de réutilisation de votre profil ou de mise en vivier.</p>
+                    {{ form_widget(form.send) }}
+                {{ form_end(form) }}
+            </section>
+
+            <aside class="mi-sidebar">
+                <section class="mi-panel">
+                    <h3>Informations transmises</h3>
+                    <dl class="mi-details">
+                        <div><dt>Entreprise destinataire</dt><dd>{{ mission.compteEntreprise.raisonSociale }}</dd></div>
+                        <div><dt>Nom professionnel</dt><dd>{{ professionalName ?: 'À renseigner dans votre profil TIH' }}</dd></div>
+                        <div><dt>Courriel</dt><dd>{{ professionalEmail ?: 'À renseigner dans votre profil TIH' }}</dd></div>
+                        <div><dt>Message</dt><dd>Le texte saisi dans ce formulaire</dd></div>
+                        <div><dt>Téléphone</dt><dd>{% if professionalPhone %}{{ professionalPhone }} — uniquement si vous cochez la case{% else %}Non disponible{% endif %}</dd></div>
+                    </dl>
+                </section>
+                <section class="mi-panel mi-privacy">
+                    <h3>Protection de vos informations</h3>
+                    <p>Votre message et vos coordonnées ne seront pas publics. Vous pourrez consulter votre réponse et retirer votre intérêt dans « Mes intérêts ».</p>
+                    <p>Après un retrait, l'entreprise n'aura plus accès à ces informations depuis la plateforme. Une donnée déjà consultée ou copiée par le destinataire ne peut pas être effacée à distance.</p>
+                    <p>Les durées de conservation et modalités d'exercice de vos droits seront précisées par GNUT06 avant une utilisation réelle.</p>
+                    <a href="{{ path('mission_interest_index') }}" class="mi-link">Consulter mes manifestations d'intérêt</a>
+                </section>
+            </aside>
+        </div>
+    </div>
+</main>
+{% endblock %}

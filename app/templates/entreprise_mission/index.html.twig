@@ -106,11 +106,32 @@
                                     <td class="text-nowrap">{{ mission.createdAt|date('d/m/Y') }}</td>
                                     <td><span class="mission-badge status-{{ mission.statut }}"><i class="bi bi-circle-fill" aria-hidden="true"></i>{{ statusLabel }}</span></td>
                                     <td>
-                                        {% if mission.statut in editableStatuses %}
-                                            <a href="{{ path('entreprise_mission_edit', {'id': mission.id}) }}" class="btn-edit" aria-label="Modifier la mission {{ mission.titre ?: 'sans titre' }}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Modifier</a>
-                                        {% else %}
-                                            <span class="mission-locked"><i class="bi bi-lock me-1" aria-hidden="true"></i>Non modifiable</span>
-                                        {% endif %}
+                                        <div class="d-flex flex-column align-items-start gap-2">
+
+                                            {% if mission.statut in editableStatuses %}
+                                                <a href="{{ path('entreprise_mission_edit', {'id': mission.id}) }}"
+                                                class="btn-edit"
+                                                aria-label="Modifier la mission {{ mission.titre ?: 'sans titre' }}">
+                                                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                                    Modifier
+                                                </a>
+                                            {% else %}
+                                                <span class="mission-locked">
+                                                    <i class="bi bi-lock me-1" aria-hidden="true"></i>
+                                                    Non modifiable
+                                                </span>
+                                            {% endif %}
+
+                                            {% if mission.statut in ['publiee', 'cloturee'] %}
+                                                <a href="{{ path('entreprise_mission_interests_index', {'id': mission.id}) }}"
+                                                class="btn-edit"
+                                                aria-label="Consulter les manifestations d'intérêt reçues pour la mission {{ mission.titre ?: 'sans titre' }}">
+                                                    <i class="bi bi-people me-1" aria-hidden="true"></i>
+                                                    Intérêts reçus
+                                                </a>
+                                            {% endif %}
+
+                                        </div>
                                     </td>
                                 </tr>
                             {% endfor %}

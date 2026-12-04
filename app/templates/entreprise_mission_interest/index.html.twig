@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Intérêts reçus | GNUT 06{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/mission_interest.css') }}">
+{% endblock %}
+
+{% block body %}
+<main class="mi-page">
+    <div class="mi-container">
+        <a class="mi-back" href="{{ path('entreprise_mission_index') }}">← Retour à mes missions</a>
+        <div class="mi-hero">
+            <span class="mi-eyebrow">Espace entreprise · Accès réservé</span>
+            <h1>Manifestations d'intérêt reçues</h1>
+            <p>Mission : <strong>{{ mission.titre ?: 'Mission sans titre' }}</strong>. Seules les manifestations encore actives sont consultables.</p>
+            <span class="mi-counter">{{ total }} réponse{{ total > 1 ? 's' : '' }} active{{ total > 1 ? 's' : '' }}</span>
+        </div>
+
+        {% if interests is empty %}
+            <section class="mi-panel mi-empty"><h2>Aucun intérêt actif</h2><p>Les manifestations des TIH apparaîtront ici lorsqu'elles seront transmises.</p></section>
+        {% else %}
+            <div class="mi-list">
+                {% for interest in interests %}
+                    <article class="mi-panel mi-interest-card">
+                        <div class="mi-interest-top">
+                            <div>
+                                <span class="mi-tag mi-tag-active">Intérêt actif</span>
+                                <h2>{{ interest.professionalName }}</h2>
+                                <p>Transmis le {{ interest.submittedAt|date('d/m/Y à H:i') }}</p>
+                            </div>
+                        </div>
+                        <div class="mi-contact-list">
+                            <div><strong>Courriel professionnel</strong> <a href="mailto:{{ interest.professionalEmail }}">{{ interest.professionalEmail }}</a></div>
+                            {% if interest.professionalPhone %}<div><strong>Téléphone transmis sur demande du TIH</strong> <span>{{ interest.professionalPhone }}</span></div>{% endif %}
+                        </div>
+                        <h3>Message</h3>
+                        <p class="mi-message">{{ interest.message }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+            {% if totalPages > 1 %}
+                <nav aria-label="Pagination des intérêts" class="mi-pagination">
+                    {% if page > 1 %}<a href="{{ path('entreprise_mission_interests_index', {id: mission.id, page: page - 1}) }}">← Précédent</a>{% endif %}
+                    <span>Page {{ page }} sur {{ totalPages }}</span>
+                    {% if page < totalPages %}<a href="{{ path('entreprise_mission_interests_index', {id: mission.id, page: page + 1}) }}">Suivant →</a>{% endif %}
+                </nav>
+            {% endif %}
+        {% endif %}
+        <div class="mi-privacy mi-footer-note">Ces informations sont confidentielles et transmises uniquement pour cette mission. Elles ne doivent pas être réutilisées pour constituer un vivier de candidats. Le retrait par un TIH supprime immédiatement leur accès depuis cette page.</div>
+    </div>
+</main>
+{% endblock %}
