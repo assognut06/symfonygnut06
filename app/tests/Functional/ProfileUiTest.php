@@ -73,6 +73,13 @@ class ProfileUiTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorCount(1, '.account-page h1');
         $this->assertSelectorCount(1, '.account-nav [aria-current="page"]');
+        $this->assertSelectorCount(1, '#openChat');
+        $this->assertSelectorExists('#profile-nav #openChat[aria-controls="chatBox"]');
+        $this->assertSelectorCount(1, '#chatBox');
+        foreach (['main-content', 'profile-nav', 'profile-content'] as $targetId) {
+            $this->assertSelectorExists('body > .skip-links a[href="#'.$targetId.'"]');
+            $this->assertSelectorExists('#'.$targetId.'[tabindex="-1"]');
+        }
         $ids = [];
         foreach ($crawler->filter('.account-page [id]') as $node) {
             assert($node instanceof \DOMElement);
@@ -188,6 +195,8 @@ class ProfileUiTest extends WebTestCase
         $this->client->request('GET', '/profil/'.$section.'/2');
 
         $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('section[data-controller="profile-history"] #'.$section.'-history-results[aria-busy="false"]');
+        $this->assertSelectorExists('.account-history-pagination + .account-list');
         $this->assertSelectorTextContains('.account-list', 'Atelier VR');
         $this->assertSelectorTextContains('.account-list', 'Billet standard');
         $this->assertSelectorTextContains('.account-row__meta', '12h34:56');
@@ -199,7 +208,7 @@ class ProfileUiTest extends WebTestCase
         $router = static::getContainer()->get('router');
         foreach (['prev' => 1, 'next' => 3] as $rel => $page) {
             $url = $router->generate('app_profil_page', ['donnees' => $section, 'page' => $page]);
-            $this->assertSelectorExists('.pagination a[rel="'.$rel.'"][href="'.$url.'"]');
+            $this->assertSelectorExists('.pagination a[rel="'.$rel.'"][data-action="profile-history#navigate"][href="'.$url.'"]');
         }
     }
 
@@ -343,7 +352,7 @@ class ProfileUiTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.account-history-error', 'Nous n\'avons pas pu charger votre historique');
-        $this->assertSelectorTextContains('.account-history-error a[href="'.$url.'"]', 'Réessayer');
+        $this->assertSelectorTextContains('.account-history-error a[data-action="profile-history#navigate"][href="'.$url.'"]', 'Réessayer');
         $this->assertSelectorNotExists('.account-list');
         $this->assertSelectorNotExists('.pagination');
         $this->assertSelectorTextNotContains('#profile-content', 'à afficher pour le moment');

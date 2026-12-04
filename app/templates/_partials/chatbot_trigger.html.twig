@@ -1,0 +1,24 @@
+{% set inlineTrigger = inlineTrigger ?? false %}
+
+<button
+    id="openChat"
+    type="button"
+    class="{{ inlineTrigger ? 'account-btn account-btn--quiet' : 'shadow-lg position-fixed bottom-0 end-0 m-4 floating-icon chatbot-open-button' }}"
+    aria-label="{{ inlineTrigger ? 'Aide – ouvrir l’assistant IA handicap' : "Ouvrir l'assistant IA handicap" }}"
+    aria-controls="chatBox"
+    aria-haspopup="dialog"
+    data-bs-toggle="modal"
+    data-bs-target="#chatBox"
+>
+    {% if inlineTrigger %}
+        <i class="bi bi-question-circle" aria-hidden="true"></i>
+        Aide
+    {% else %}
+        <img
+            src="{{ asset('images/IA_new.png') }}"
+            alt=""
+            class="chatbot-open-image"
+            aria-hidden="true"
+        >
+    {% endif %}
+</button>

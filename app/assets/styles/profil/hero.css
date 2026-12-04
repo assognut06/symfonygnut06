@@ -13,7 +13,7 @@
     width: 46%;
     height: 100%;
     object-fit: cover;
-    object-position: 72% 35%;
+    object-position: 72% 20%;
 }
 
 .account-hero::before {
@@ -27,18 +27,13 @@
     z-index: 1;
 }
 
-.account-hero__intro,
-.account-hero__links {
+.account-hero__intro {
     position: relative;
     z-index: 2;
-}
-
-.account-hero__intro {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 1.75rem;
-    padding: 2.75rem 2.5rem 1.75rem;
+    padding: 2rem 2.5rem;
 }
 
 .account-avatar {
@@ -79,9 +74,10 @@
 }
 
 .account-hero__text {
-    flex: 1 1 360px;
+    flex: 1 1 auto;
     min-width: 0;
-    max-width: min(540px, 100%);
+    max-width: 34rem;
+    overflow-wrap: anywhere;
 }
 
 .account-page .account-hero__title {
@@ -89,11 +85,6 @@
     font-size: 2rem !important;
     line-height: 1.2;
     color: #ffffff !important;
-}
-
-.account-hero__lead {
-    margin: 0.5rem 0 0;
-    color: #d9d5e6;
 }
 
 .account-hero__meta {
@@ -121,25 +112,23 @@
     color: #ffffff;
 }
 
-.account-hero__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.75rem;
-    padding: 0 2.5rem 1.75rem calc(2.5rem + 104px + 1.75rem);
-    font-size: 0.9375rem;
-}
+@media (max-width: 767.98px) {
+    .account-hero::before {
+        background: linear-gradient(90deg, var(--acc-hero), rgba(11, 8, 22, 0.78));
+    }
 
-.account-hero__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: #ffffff;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
-}
+    .account-hero__intro {
+        gap: 0.875rem;
+        padding: 1.125rem;
+    }
 
-.account-hero__links a:hover {
-    text-decoration-color: var(--acc-accent);
+    .account-avatar,
+    .account-avatar__img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .account-page .account-hero__title {
+        font-size: 1.5rem !important;
+    }
 }

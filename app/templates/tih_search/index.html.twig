@@ -18,9 +18,22 @@
     <div class="container-fluid">
         <header class="text-center mb-5">
             <h1 class="gradient-text mb-3">Recherche de Profils TIH</h1>
+            <a href="{{ handi_3d_url }}"
+               class="tih-immersive-link"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Lancer la salle immersive Handi-3D (s’ouvre dans un nouvel onglet)">
+                <span aria-hidden="true">🎯</span>
+                <span>Lancer la salle immersive</span>
+                <span class="tih-immersive-link__name"><span aria-hidden="true">♿</span> Handi-3D</span>
+                <span class="tih-immersive-link__badge" aria-hidden="true">New</span>
+            </a>
             <p class="text text-white">
-                Découvrez nos Travailleurs Indépendants Handicapés et leurs compétences
+                Démonstration publique utilisant uniquement des profils fictifs approuvés
             </p>
+            <a href="{{ path('app_tih_demo_new') }}" class="btn btn-outline-light mt-2">
+                <i class="bi bi-person-plus me-2"></i>Ajouter un profil TIH (démo)
+            </a>
             {% if totalItems > 0 %}
                 <p class="text-white-50 mt-2" data-tih-search-target="resultsInfo">
                     <i class="bi bi-info-circle me-1"></i>
@@ -254,6 +267,7 @@
                             <h3 class="card-title text-white mb-2 h5">
                                 {{ tih.firstName|default('') }} {{ tih.lastName|default('') }}
                             </h3>
+                            <p class="card-title text-white mb-2 h5">Profil fictif</p>
                             
                             {% if tih.city or tih.postalCode %}
                                 <p class="tih-location mb-2">

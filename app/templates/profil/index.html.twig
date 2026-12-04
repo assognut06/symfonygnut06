@@ -7,14 +7,22 @@
     {{ encore_entry_link_tags('profil') }}
 {% endblock %}
 
+{% block chatbot %}
+    {% include '_partials/chatbot.html.twig' with {hideTrigger: true} %}
+{% endblock %}
+
+{% block skip_links %}
+    {% include '_partials/skip_links.html.twig' with {
+        links: [
+            {href: '#main-content', label: 'Aller au contenu principal'},
+            {href: '#profile-nav', label: 'Aller à la navigation de mon espace'},
+            {href: '#profile-content', label: 'Aller au contenu de mon espace'},
+        ],
+    } only %}
+{% endblock %}
+
 {% block body %}
     {% import 'profil/_fields.html.twig' as ui %}
-
-    <nav aria-label="Navigation rapide" class="visually-hidden-focusable">
-        <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-        <a href="#profile-nav" class="skip-link">Aller à la navigation de mon espace</a>
-        <a href="#profile-content" class="skip-link">Aller au contenu de mon espace</a>
-    </nav>
 
     {% set section = app.request.attributes.get('donnees') ?? (app.request.attributes.get('_route') == 'app_profil' ? 'profile' : '') %}
     {% set firstName = payer is defined and payer ? payer.firstName|trim : '' %}
@@ -30,7 +38,7 @@
     ] %}
 
     <div class="account-page">
-        <main id="main-content" class="account-panel" aria-labelledby="account-title">
+        <main id="main-content" class="account-panel" tabindex="-1" aria-labelledby="account-title">
 
             <section class="account-hero">
                 <img class="account-hero__photo"
@@ -60,9 +68,6 @@
                         <h1 id="account-title" class="account-hero__title">
                             Bienvenue{{ firstName ? ', ' ~ firstName : '' }}
                         </h1>
-                        <p class="account-hero__lead">
-                            Content de vous revoir. Ici, vous gérez vos informations, vos commandes et vos dons.
-                        </p>
                         <p class="account-hero__meta">
                             {{ user.email }}
                             · {{ user.isVerified ? 'Email vérifié' : 'Email non vérifié' }}
@@ -79,16 +84,10 @@
                         {% endif %}
                     </div>
                 </div>
-
-                <nav class="account-hero__links" aria-label="Raccourcis de l'association">
-                    <a href="{{ path('app_billetteries') }}">Réserver une activité</a>
-                    <a href="{{ path('app_metavers') }}">Salles 3D immersives</a>
-                    <a href="{{ path('app_don') }}">Soutenir l'association</a>
-                </nav>
             </section>
 
             <div class="account-body">
-                <nav id="profile-nav" class="account-nav" aria-label="Sections de mon espace">
+                <nav id="profile-nav" class="account-nav" tabindex="-1" aria-label="Sections de mon espace">
                     <ul class="account-nav__list">
                         {% for item in sections %}
                             <li>
@@ -102,16 +101,18 @@
                         {% endfor %}
                     </ul>
                     <div class="account-nav__actions">
-                        <a href="{{ path('app_logout') }}" class="account-btn account-btn--quiet account-nav__logout">
+                        {% include '_partials/chatbot_trigger.html.twig' with {inlineTrigger: true} only %}
+                        <a href="{{ path('app_logout') }}" class="account-btn account-btn--quiet">
                             <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                             Se déconnecter
                         </a>
                     </div>
                 </nav>
 
-                <div id="profile-content" class="account-content">
+                <div id="profile-content" class="account-content" tabindex="-1">
 
-                    {% if latestMessage and tih.applicationStatus != constant('App\\Entity\\Tih::STATUS_APPROVED') %}
+                    {% if latestMessage and tih.applicationStatus != constant('App\\Entity\\Tih::STATUS_APPROVED')
+                        and (isReview or tih.applicationStatus == constant('App\\Entity\\Tih::STATUS_REFUSED')) %}
                         {% set isPending = tih.applicationStatus == constant('App\\Entity\\Tih::STATUS_PENDING') %}
                         {% if not isReview or isPending %}
                             <div class="alert alert-warning account-alert" role="status">
@@ -169,55 +170,48 @@
                             </section>
                         {% endif %}
 
-                    {% elseif section == 'orders' %}
-                        <section class="account-card" aria-labelledby="orders-title">
-                            <h2 id="orders-title" class="account-card__title">Mes commandes</h2>
-                            {% if data_items.loadFailed|default(false) %}
-                                {% include 'profil/_history_unavailable.html.twig' with {section: section, page: app.request.attributes.get('page')|default(1)} only %}
-                            {% elseif data_items is defined and data_items['data'] is not empty %}
-                                <div class="account-list" role="list" aria-label="Liste de vos commandes">
-                                    {% for item in data_items['data'] %}
-                                        <div class="account-list__item" role="listitem">
-                                            {% include 'profil/orders.html.twig' %}
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                <div class="account-empty" role="status">
-                                    <i class="bi bi-bag" aria-hidden="true"></i>
-                                    <p>Aucune commande à afficher pour le moment.</p>
-                                    <a href="{{ path('app_billetteries') }}" class="account-btn account-btn--outline">Réserver une activité</a>
-                                </div>
-                            {% endif %}
-                        </section>
+                    {% elseif section in ['orders', 'payments'] %}
+                        {% set isOrders = section == 'orders' %}
+                        {% set historyPage = app.request.attributes.get('page')|default(1) %}
+                        {% set loadFailed = data_items.loadFailed|default(false) %}
+                        <section class="account-card" aria-labelledby="{{ section }}-title"
+                                 data-controller="profile-history"
+                                 data-profile-history-url-value="{{ path('app_profil_page', {donnees: section}) }}"
+                                 data-action="popstate@window->profile-history#restore">
+                            <header class="d-flex align-items-center justify-content-between gap-2">
+                                <h2 id="{{ section }}-title" class="account-card__title" tabindex="-1"
+                                    data-profile-history-target="heading">{{ isOrders ? 'Mes commandes' : 'Mes paiements' }}</h2>
+                                <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"
+                                      data-profile-history-target="spinner" hidden></span>
+                            </header>
+                            <p class="visually-hidden mb-0" role="status" data-profile-history-target="status"></p>
+                            <div id="{{ section }}-history-results" data-profile-history-target="results" aria-busy="false"
+                                 data-status="{{ loadFailed ? 'Historique indisponible. Veuillez réessayer.' : 'Page ' ~ historyPage ~ ' chargée.' }}">
+                                {% if not loadFailed %}
+                                    {% include 'profil/_pagination.html.twig' with {pagination: data_items.pagination|default({}), section: section} only %}
+                                {% endif %}
 
-                    {% elseif section == 'payments' %}
-                        <section class="account-card" aria-labelledby="payments-title">
-                            <h2 id="payments-title" class="account-card__title">Mes paiements</h2>
-                            {% if data_items.loadFailed|default(false) %}
-                                {% include 'profil/_history_unavailable.html.twig' with {section: section, page: app.request.attributes.get('page')|default(1)} only %}
-                            {% elseif data_items is defined and data_items['data'] is not empty %}
-                                <div class="account-list" role="list" aria-label="Liste de vos paiements">
-                                    {% for item in data_items['data'] %}
-                                        <div class="account-list__item" role="listitem">
-                                            {% include 'profil/payments.html.twig' %}
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                <div class="account-empty" role="status">
-                                    <i class="bi bi-credit-card" aria-hidden="true"></i>
-                                    <p>Aucun paiement à afficher pour le moment.</p>
-                                </div>
-                            {% endif %}
+                                {% if loadFailed %}
+                                    {% include 'profil/_history_unavailable.html.twig' with {section: section, page: historyPage} only %}
+                                {% elseif data_items is defined and data_items['data'] is not empty %}
+                                    <div class="account-list" role="list" aria-label="{{ isOrders ? 'Liste de vos commandes' : 'Liste de vos paiements' }}">
+                                        {% for item in data_items['data'] %}
+                                            <div class="account-list__item" role="listitem">
+                                                {% include 'profil/' ~ section ~ '.html.twig' with {item: item} only %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <div class="account-empty" role="status">
+                                        <i class="bi bi-{{ isOrders ? 'bag' : 'credit-card' }}" aria-hidden="true"></i>
+                                        <p>{{ isOrders ? 'Aucune commande à afficher pour le moment.' : 'Aucun paiement à afficher pour le moment.' }}</p>
+                                        {% if isOrders %}
+                                            <a href="{{ path('app_billetteries') }}" class="account-btn account-btn--outline">Réserver une activité</a>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
                         </section>
-                    {% endif %}
-
-                    {% if section in ['orders', 'payments'] and not data_items.loadFailed|default(false) %}
-                        {% include 'profil/_pagination.html.twig' with {
-                            pagination: data_items.pagination|default({}),
-                            section: section
-                        } only %}
                     {% endif %}
 
                     {% include 'profil/_connected_accounts.html.twig' with {user: user} only %}

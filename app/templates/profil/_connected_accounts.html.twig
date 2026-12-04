@@ -12,7 +12,9 @@
                 <span class="account-links__icon" aria-hidden="true"><i class="bi bi-{{ provider.icon }}"></i></span>
                 <span class="account-links__name">
                     {{ provider.name }}
-                    <span class="account-links__status">{{ provider.linked ? 'Lié' : 'Non lié' }}</span>
+                    {% if not provider.linked %}
+                        <span class="account-links__status">Non lié</span>
+                    {% endif %}
                 </span>
                 {% if provider.linked %}
                     <span class="account-badge"><i class="bi bi-check-lg" aria-hidden="true"></i> Lié</span>

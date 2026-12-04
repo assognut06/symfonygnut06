@@ -71,14 +71,15 @@
     max-width: 100%;
     min-height: 46px;
     padding: 0.5rem 0.875rem;
-    border: 1px solid #cfcbdb;
+    border: 1px solid var(--acc-control-line);
     border-radius: 10px;
     font-size: 1rem;
     color: var(--acc-ink);
 }
 
 .account-page .form-control::placeholder {
-    color: #8a8698;
+    color: var(--acc-muted);
+    opacity: 1;
 }
 
 .account-page .form-control:focus {

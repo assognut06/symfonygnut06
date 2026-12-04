@@ -1,30 +1,40 @@
+{% macro direction(section, relation, label, icon, page) %}
+    {% set content %}
+        <i class="bi bi-chevron-{{ icon }}" aria-hidden="true"></i>
+        <span class="d-none d-sm-inline" aria-hidden="true">{{ label }}</span>
+    {% endset %}
+    <li class="page-item{{ page is null ? ' disabled' : '' }}">
+        {% if page is null %}
+            <span class="page-link" role="link" aria-label="{{ label }}" aria-disabled="true">{{ content }}</span>
+        {% else %}
+            <a class="page-link" data-action="profile-history#navigate" data-history-control="{{ relation }}"
+               aria-label="{{ label }}" rel="{{ relation }}" href="{{ path('app_profil_page', {donnees: section, page: page}) }}">{{ content }}</a>
+        {% endif %}
+    </li>
+{% endmacro %}
+
+{% import _self as controls %}
 {% set currentPage = pagination.pageIndex|default(1) %}
 {% set totalPages = pagination.totalPages|default(1) %}
 
 {% if 1 < totalPages %}
-    <nav aria-label="Pagination des {{ 'payments' == section ? 'paiements' : 'commandes' }}" class="mt-4">
-        <ul class="pagination flex-wrap">
-            {% if 1 < currentPage %}
-                <li class="page-item">
-                    <a class="page-link" rel="prev" href="{{ path('app_profil_page', {donnees: section, page: currentPage - 1}) }}">Précédent</a>
-                </li>
-            {% endif %}
+    <nav aria-label="Pagination des {{ 'payments' == section ? 'paiements' : 'commandes' }}" class="account-history-pagination mt-3">
+        <ul class="pagination flex-wrap gap-1">
+            {{ controls.direction(section, 'prev', 'Précédent', 'left', 1 < currentPage ? currentPage - 1 : null) }}
 
             {% for page in 1..totalPages %}
                 <li class="page-item{{ page == currentPage ? ' active' : '' }}">
                     {% if page == currentPage %}
-                        <span class="page-link" aria-current="page" aria-label="Page {{ page }}">{{ page }}</span>
+                        <span class="page-link" aria-current="page" aria-label="Page {{ page }}"
+                              data-history-control="{{ page }}" tabindex="-1">{{ page }}</span>
                     {% else %}
-                        <a class="page-link" aria-label="Page {{ page }}" href="{{ path('app_profil_page', {donnees: section, page: page}) }}">{{ page }}</a>
+                        <a class="page-link" data-action="profile-history#navigate" data-history-control="{{ page }}"
+                           aria-label="Page {{ page }}" href="{{ path('app_profil_page', {donnees: section, page: page}) }}">{{ page }}</a>
                     {% endif %}
                 </li>
             {% endfor %}
 
-            {% if totalPages > currentPage %}
-                <li class="page-item">
-                    <a class="page-link" rel="next" href="{{ path('app_profil_page', {donnees: section, page: currentPage + 1}) }}">Suivant</a>
-                </li>
-            {% endif %}
+            {{ controls.direction(section, 'next', 'Suivant', 'right', totalPages > currentPage ? currentPage + 1 : null) }}
         </ul>
     </nav>
 {% endif %}

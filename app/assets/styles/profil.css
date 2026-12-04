@@ -7,6 +7,7 @@
     --acc-muted: #5e5b6b;
     --acc-line: #e6e3ee;
     --acc-line-soft: #eeecf3;
+    --acc-control-line: #8c869d;
     --acc-surface: #f6f5fa;
     --acc-card: #ffffff;
     --acc-primary: #7f29ff;
@@ -43,15 +44,11 @@
 
 .account-body {
     background: var(--acc-surface);
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+    align-items: start;
     gap: 2rem;
     padding: 2rem 2.5rem 2.5rem;
-}
-
-.account-nav {
-    flex: 1 1 200px;
-    max-width: 240px;
 }
 
 .account-nav__list {
@@ -88,17 +85,15 @@
 }
 
 .account-nav__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     margin-top: 1rem;
     padding-top: 1rem;
     border-top: 1px solid var(--acc-line);
 }
 
-.account-nav__logout {
-    width: 100%;
-}
-
 .account-content {
-    flex: 999 1 560px;
     min-width: 0;
     overflow-wrap: anywhere;
     display: flex;
@@ -231,72 +226,31 @@
     outline-offset: 2px;
 }
 
+/* Leave room for the sticky site navigation when jumping to a section or error. */
+.account-page :is([tabindex="-1"], .form-control) {
+    scroll-margin-top: 5rem;
+}
+
 .account-hero a:focus-visible,
 .account-hero button:focus-visible {
     outline-color: var(--acc-accent);
 }
 
-@media (max-width: 767.98px) {
-    .account-page {
-        padding: 1rem 0.75rem 2.5rem;
-    }
-
-    .account-panel {
-        border-radius: 18px;
-    }
-
-    .account-hero__photo {
-        position: relative;
-        display: block;
-        width: 100%;
-        height: 140px;
-        object-position: 72% 30%;
-    }
-
-    .account-hero::before {
-        width: 100%;
-        height: 140px;
-        background: linear-gradient(180deg, rgba(11, 8, 22, 0.1) 0%, var(--acc-hero) 100%);
-    }
-
-    .account-hero__intro {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        margin-top: -56px;
-        padding: 0 1.125rem 1rem;
-    }
-
-    .account-hero__text {
-        flex: none;
-    }
-
-    .account-avatar,
-    .account-avatar__img {
-        width: 96px;
-        height: 96px;
-    }
-
-    .account-page .account-hero__title {
-        font-size: 1.625rem !important;
-    }
-
-    .account-hero__links {
-        gap: 0 1.25rem;
-        padding: 0 1.125rem 0.75rem;
-    }
-
+@media (max-width: 991.98px) {
     .account-body {
-        gap: 0.875rem;
-        padding: 0.75rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        padding: 1.5rem;
     }
 
     .account-nav {
-        flex-basis: 100%;
-        max-width: none;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
     }
 
     .account-nav__list {
+        flex: 1;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         padding: 4px;
@@ -306,8 +260,7 @@
 
     .account-nav__link {
         justify-content: center;
-        gap: 0.375rem;
-        padding: 0 0.25rem;
+        padding-inline: 0.25rem;
         font-size: 0.875rem;
     }
 
@@ -315,11 +268,49 @@
         display: none;
     }
 
+    .account-nav__actions {
+        flex-direction: row;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .account-nav {
+        display: block;
+    }
+
+    .account-nav__actions {
+        justify-content: space-between;
+    }
+
+    .account-nav__actions .account-btn {
+        padding-inline: 0.5rem;
+        border-color: transparent;
+        background: transparent;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .account-page {
+        padding: 1rem 0.75rem 2.5rem;
+    }
+
+    .account-panel {
+        border-radius: 18px;
+    }
+
+    .account-body {
+        gap: 0.875rem;
+        padding: 0.75rem;
+    }
+
     .account-card {
         padding: 1.25rem 1rem;
     }
 
-    .account-btn {
+    .account-content .account-btn {
         width: 100%;
     }
 
@@ -327,6 +318,16 @@
         flex-direction: column-reverse;
         align-items: stretch;
         text-align: center;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .account-nav__list {
+        grid-template-columns: repeat(3, minmax(0, auto));
+    }
+
+    .account-nav__link {
+        overflow-wrap: anywhere;
     }
 }
 
