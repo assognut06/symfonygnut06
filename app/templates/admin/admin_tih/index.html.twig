@@ -4,18 +4,7 @@
 
 {% block stylesheets %}
   {{ parent() }}
-  <style>
-    .btn.admin-tih-review-button {
-      color: #000;
-      background-color: #ffc107;
-      border: 1px solid #ffc107;
-    }
-    .btn.admin-tih-review-button:hover {
-      color: #ffc107;
-      background-color: transparent;
-      border: 1px solid #ffc107;
-    }
-  </style>
+	{{ encore_entry_link_tags('admin_admin_tih_index') }}
 {% endblock %}
 
 {% block body %}
@@ -136,7 +125,7 @@
                       {% elseif event.source == constant('App\\Entity\\TihApplicationEvent::SOURCE_ADMIN_DECISION') %}Décision administrative
                       {% else %}Donnée historique{% endif %}
                     </td>
-                    <td>{% if event.reason %}<span style="white-space: pre-wrap;">{{ event.reason }}</span>{% else %}—{% endif %}</td>
+                    <td>{% if event.reason %}<span class="admin-tih-event-reason">{{ event.reason }}</span>{% else %}—{% endif %}</td>
                   </tr>
                 {% endfor %}
                 </tbody>

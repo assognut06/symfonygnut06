@@ -13,234 +13,7 @@
 
 {% block stylesheets %}
 	{{ parent() }}
-	<style>
-		/* ✅ Focus visible obligatoire WCAG 2.1 AA */
-		.btn-neon:focus,
-		.btn-outline-gradient:focus,
-		.carousel-control-prev:focus,
-		.carousel-control-next:focus,
-		.carousel-indicators button:focus,
-		a:focus {
-			outline: 3px solid #F86CF8 !important;
-			outline-offset: 2px !important;
-			box-shadow: 0 0 0 3px rgba(248, 108, 248, 0.5) !important;
-		}
-
-		/* ✅ Amélioration du contraste */
-		.text {
-			color: #ffffff !important;
-		}
-
-		.card-text {
-			color: #e0e0e0 !important;
-		}
-
-		/* ✅ Amélioration de la lisibilité pour les rôles */
-		.team-role {
-			color: #ffffff !important;
-			font-size: 0.95rem !important;
-			font-weight: 500 !important;
-			text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
-			line-height: 1.4 !important;
-		}
-
-		/* ✅ Style pour les liens actifs */
-		.btn-neon.active,
-		.btn-outline-gradient.active {
-			background-color: rgba(248, 108, 248, 0.3) !important;
-			border-color: #F86CF8 !important;
-			font-weight: bold;
-		}
-
-		/* ✅ Style des badges "New" */
-		.badge {
-			font-size: 0.7rem !important;
-		}
-
-		/* ✅ Amélioration des cartes équipe */
-		.card {
-			transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-		}
-
-		.card:hover {
-			transform: translateY(-5px) !important;
-			box-shadow: 0 8px 25px rgba(248, 108, 248, 0.3) !important;
-		}
-
-		/* ✅ Style des liens LinkedIn */
-		.linkedin-circle {
-			transition: all 0.3s ease !important;
-		}
-
-		.linkedin-circle:hover {
-			background-color: #0077B5 !important;
-			transform: scale(1.1) !important;
-		}
-
-		/* RGAA 3.1 et 3.3 - Indicateurs perceptibles sans la couleur */
-		#carouselExampleIndicators .carousel-indicators [data-bs-target] {
-			box-sizing: content-box;
-			width: 16px;
-			height: 16px;
-			margin: 0 8px;
-			background-color: #ffffff !important;
-			border: 2px solid #010101 !important;
-			border-radius: 50%;
-			opacity: 1 !important;
-			transform: none;
-			transition: transform 0.2s ease, background-color 0.2s ease !important;
-		}
-
-		#carouselExampleIndicators .carousel-indicators [data-bs-target].active {
-			width: 18px;
-			height: 18px;
-			background-color: #f86cf8 !important;
-			border-radius: 2px;
-			transform: rotate(45deg) scale(1.1);
-		}
-
-		#carouselExampleIndicators .carousel-indicators [data-bs-target]:hover:not(.active) {
-			background-color: #f86cf8 !important;
-			transform: scale(1.2);
-		}
-
-		#carouselExampleIndicators .carousel-indicators [data-bs-target].active:hover {
-			transform: rotate(45deg) scale(1.2);
-		}
-
-		#carouselExampleIndicators .carousel-indicators [data-bs-target]:focus,
-		#carouselExampleIndicators .carousel-indicators [data-bs-target]:focus-visible {
-			outline: 3px solid #ffffff !important;
-			outline-offset: 2px !important;
-			box-shadow: 0 0 0 5px #010101 !important;
-		}
-
-		/* RGAA 3.3 - Flèches contrastées sur toutes les images */
-		#carouselExampleIndicators .carousel-control-prev,
-		#carouselExampleIndicators .carousel-control-next {
-			opacity: 1 !important;
-			transition: background-color 0.2s ease !important;
-		}
-
-		#carouselExampleIndicators .carousel-control-prev-icon,
-		#carouselExampleIndicators .carousel-control-next-icon {
-			width: 48px;
-			height: 48px;
-			background-color: #010101;
-			background-size: 55% 55%;
-			border: 2px solid #ffffff;
-			border-radius: 50%;
-		}
-
-		#carouselExampleIndicators .carousel-control-prev:hover,
-		#carouselExampleIndicators .carousel-control-next:hover {
-			background-color: rgba(1, 1, 1, 0.35) !important;
-		}
-
-		#carouselExampleIndicators .carousel-control-prev:focus,
-		#carouselExampleIndicators .carousel-control-next:focus,
-		#carouselExampleIndicators .carousel-control-prev:focus-visible,
-		#carouselExampleIndicators .carousel-control-next:focus-visible {
-			outline: 3px solid #ffffff !important;
-			outline-offset: -3px !important;
-			box-shadow: inset 0 0 0 6px #010101 !important;
-		}
-
-		#carouselExampleIndicators .carousel-control-prev:focus .carousel-control-prev-icon,
-		#carouselExampleIndicators .carousel-control-next:focus .carousel-control-next-icon {
-			box-shadow: 0 0 0 3px #010101, 0 0 0 6px #ffffff;
-		}
-
-		/* ✅ Style des images carousel */
-		.carousel-item img {
-			border-radius: 1rem !important;
-			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
-		}
-
-		/* ✅ Responsive pour mobile */
-		@media(max-width: 768px) {
-			/* Empêche tout débordement horizontal des sections pleine largeur */
-			.bg-main {
-				overflow-x: clip;
-			}
-
-			/* Le titre hero contenait des segments non-coupables sur petits écrans */
-			#hero-title,
-			#hero-title + h2 {
-				font-size: clamp(1.8rem, 8vw, 2.2rem) !important;
-				line-height: 1.2 !important;
-				overflow-wrap: anywhere;
-				word-break: break-word;
-				hyphens: auto;
-			}
-
-			.carousel-indicators {
-				bottom: -50px !important;
-			}
-
-			.carousel-control-prev,
-			.carousel-control-next {
-				width: 40px !important;
-			}
-
-			/* Evite que le badge "New" déborde en dehors du viewport sur mobile */
-			.position-absolute.top-0.start-100.badge {
-				display: none;
-			}
-		}
-
-		/* ✅ Accessibilité - Mode contraste élevé */
-		@media(prefers-contrast: high) {
-			#carouselExampleIndicators .carousel-indicators [data-bs-target] {
-				border-width: 3px !important;
-			}
-
-			#carouselExampleIndicators .carousel-control-prev-icon,
-			#carouselExampleIndicators .carousel-control-next-icon {
-				border-width: 3px;
-			}
-		}
-
-		/* ✅ Accessibilité - Respect des préférences de mouvement */
-		@media(prefers-reduced-motion: reduce) {
-			.card,
-			.linkedin-circle,
-			.carousel-indicators button,
-			.carousel-control-prev,
-			.carousel-control-next {
-				transition: none !important;
-			}
-
-			.card:hover {
-				transform: none !important;
-			}
-
-			.linkedin-circle:hover {
-				transform: none !important;
-			}
-
-			/* ✅ Désactive le carousel automatique si mouvement réduit */
-			.carousel {
-				animation-play-state: paused !important;
-			}
-		}
-
-/* 1. Le parent donne la couleur de fond et masque ce qui dépasse des coins arrondis */
-.filtre-gnut06 {
-    background-color: #bd93f7 !important;
-    display: flex; 
-    overflow: hidden;
-}
-
-/* 2. L'enfant fusionne avec le fond du parent */
-.filtre-gnut06 img {
-    width: 100% !important; 
-    height: auto; 
-    object-fit: cover; 
-    display: block; 
-    mix-blend-mode: multiply; /* ✨ C'est cette ligne qui crée l'effet bichromie ! */
-}
-	</style>
+	{{ encore_entry_link_tags('home_index') }}
 {% endblock %}
 
 {% block body %}
@@ -296,7 +69,7 @@
 						</a>
 						<a href="{{ path('handi_3d_index') }}" class="btn-outline-gradient text-white position-relative">
 							Découvrez <span aria-hidden="true">♿</span> Handi-3D
-							<span class="position-absolute top-0 start-100 badge rounded-pill bg-danger" style="transform: translate(-50%, -50%) rotate(23deg); transform-origin: center;" aria-hidden="true">
+							<span class="position-absolute top-0 start-100 badge rounded-pill bg-danger home-new-badge"aria-hidden="true">
 								New
 							</span>
 						</a>
@@ -454,7 +227,7 @@
 					</p>
 					<div class="row g-4" role="list" aria-label="Façons de nous soutenir">
 						<article class="col-6 text-center text-md-start" role="listitem">
-							<img src="{{ asset ('images/webp/send_money.svg') }}" style="width:64px;" alt="" aria-hidden="true"/>
+							<img src="{{ asset ('images/webp/send_money.svg') }}" class="home-support-icon" alt="" aria-hidden="true"/>
 							<h3>Faites un don</h3>
 							<p class="text">
 								Aidez-nous à financer nos projets et initiatives.
@@ -464,7 +237,7 @@
 							</a>
 						</article>
 						<article class="col-6 text-center text-md-start" role="listitem">
-							<img src="{{ asset ('images/webp/volunteer_activism.svg') }}" style="width:64px;" alt="" aria-hidden="true"/>
+							<img src="{{ asset ('images/webp/volunteer_activism.svg') }}" class="home-support-icon" alt="" aria-hidden="true"/>
 							<h3>Devenez adhérent.e</h3>
 							<p class="text">
 								Participez activement à nos activités et évènements.
@@ -543,8 +316,8 @@
 									<h4 class="card-title text-white mb-2">{{ member.name }}</h4>
 									<p class="team-role flex-grow-1 mb-3">{{ member.role }}</p>
 									<div class="mt-auto d-flex justify-content-start">
-										<a href="{{ member.linkedin }}" aria-label="Voir le profil LinkedIn de {{ member.name }} (ouvre dans un nouvel onglet)" class="rounded-circle bg-white d-flex justify-content-center align-items-center linkedin-circle" style="width:36px;height:36px;" target="_blank" rel="noopener noreferrer">
-											<img src="{{ asset('images/webp/linkedin.svg') }}" style="width:18px;" alt="" aria-hidden="true">
+										<a href="{{ member.linkedin }}" aria-label="Voir le profil LinkedIn de {{ member.name }} (ouvre dans un nouvel onglet)" class="rounded-circle bg-white d-flex justify-content-center align-items-center linkedin-circle home-linkedin-link" target="_blank" rel="noopener noreferrer">
+											<img src="{{ asset('images/webp/linkedin.svg') }}" class="home-linkedin-icon" alt="" aria-hidden="true">
 										</a>
 									</div>
 								</div>

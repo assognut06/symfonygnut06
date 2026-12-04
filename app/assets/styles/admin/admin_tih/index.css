@@ -1,0 +1,17 @@
+/* Page admin/admin_tih/index.html.twig */
+
+/* Déplacé depuis le bloc <style> l.7 du template */
+.btn.admin-tih-review-button {
+  color: #000;
+  background-color: #ffc107;
+  border: 1px solid #ffc107;
+}
+.btn.admin-tih-review-button:hover {
+  color: #ffc107;
+  background-color: transparent;
+  border: 1px solid #ffc107;
+}
+
+.admin-tih-event-reason {
+  white-space: pre-wrap;
+}

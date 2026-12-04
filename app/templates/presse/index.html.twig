@@ -3,12 +3,12 @@
 {% block title %}Dossier de presse - Gnut 06
 {% endblock %}
 
+{% block stylesheets %}
+	{{ parent() }}
+	{{ encore_entry_link_tags('presse_index') }}
+{% endblock %}
+
 {% block body %}
-	<style>
-		.btn-outline-gradient:hover {
-			color: white !important;
-		}
-	</style>
 	<div class="container-fluid text-light pt-5 pb-3" role="contentinfo">
 		<div class="container">
 			<h1 class="text-center mb-5 fw-bold gradient-text">Dossier de presse</h1>
@@ -23,7 +23,7 @@
 						<div class="accordion-body text-center">
 							<article>
 								<h2 class="fw-bold gradient-text">Gnut 06 organise des séances de réalité virtuelle à l’APF France handicap de Nice</h2>
-								<div class="mx-auto my-4" style="max-width: 900px;">
+								<div class="mx-auto my-4 presse-video-wrapper">
 									<video class="img-fluid rounded shadow-sm w-100" controls playsinline preload="metadata" aria-label="Reportage Nice-Matin sur les séances de réalité virtuelle organisées par Gnut 06 à l’APF France handicap de Nice">
 										<source src="{{ asset('videos/nice-matin.mp4') }}" type="video/mp4">
 										Votre navigateur ne supporte pas la vidéo.
