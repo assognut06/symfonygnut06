@@ -5,7 +5,7 @@ description: Apply the Jira and GitHub conventions of symfonygnut06 when creatin
 
 # Project GitHub workflow
 
-Repository: `assognut06/symfonygnut06`. Paths below are relative to the repository root unless explicitly linked.
+Repository: `GNUT-06/symfonygnut06`. Paths below are relative to the repository root unless explicitly linked.
 
 ## Inspect the work
 
@@ -18,7 +18,7 @@ Repository: `assognut06/symfonygnut06`. Paths below are relative to the reposito
 
 ## Branch, commit and PR conventions
 
-- Tracking: https://gnut06-team.atlassian.net, project `GNUT06`. Code: `assognut06/symfonygnut06`.
+- Tracking: https://gnut06-team.atlassian.net, project `GNUT06`. Code: `GNUT-06/symfonygnut06`.
 - These rules start with `docs/GNUT06-153-jira-github-skills` and subsequent work. Do not rename existing branches or rewrite historical commits or PRs.
 - Read the existing Jira ticket, comments and acceptance criteria before working. Keep ticket, branch, commits and PR linked by the same key.
 - Branch format: `<type>/GNUT06-<number>-<short-description>`. Types: `feature`, `fix`, `hotfix`, `refactor`, `docs`, `chore`, `test`.

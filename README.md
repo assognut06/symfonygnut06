@@ -46,7 +46,7 @@ Avant de commencer, assurez-vous d'avoir les éléments suivants installés sur 
 2. **Clonez le dépôt**
 
    ```bash
-   git clone git@github.com:assognut06/symfonygnut06.git
+   git clone git@github.com:GNUT-06/symfonygnut06.git
    cd symfonygnut06
    python3 .github/scripts/install_git_hooks.py
    ```
