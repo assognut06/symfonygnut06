@@ -156,9 +156,9 @@ class TihProfileTest extends WebTestCase
         $this->loginAs($otherCandidate);
         $this->client->request('GET', '/profil');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1#profile-title', 'Votre profil');
+        $this->assertSelectorTextContains('h1#account-title', 'Bienvenue');
         $this->assertSelectorNotExists('.alert-warning');
-        $this->assertSelectorNotExists('#tih-rejection-message');
+        $this->assertSelectorNotExists('#tih-review-message');
         $this->assertSelectorTextNotContains('body', 'Votre attestation doit être renouvelée.');
 
         $this->loginAs($candidate);
@@ -190,9 +190,9 @@ class TihProfileTest extends WebTestCase
             $this->client->request('GET', '/profil');
 
             $this->assertResponseIsSuccessful();
-            $this->assertSelectorTextContains('h1#profile-title', 'Votre profil');
+            $this->assertSelectorTextContains('h1#account-title', 'Bienvenue');
             $this->assertSelectorNotExists('.alert-warning');
-            $this->assertSelectorNotExists('#tih-rejection-message');
+            $this->assertSelectorNotExists('#tih-review-message');
         }
     }
 }

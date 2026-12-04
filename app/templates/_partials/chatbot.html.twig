@@ -1,21 +1,6 @@
-{# Image flottante cliquable #}
-<button
-    id="openChat"
-    type="button"
-    class="shadow-lg position-fixed bottom-0 end-0 m-4 floating-icon chatbot-open-button"
-    aria-label="Ouvrir l'assistant IA handicap"
-    aria-controls="chatBox"
-    aria-haspopup="dialog"
-    data-bs-toggle="modal"
-    data-bs-target="#chatBox"
->
-    <img
-        src="{{ asset('images/IA_new.png') }}"
-        alt=""
-        class="chatbot-open-image"
-        aria-hidden="true"
-    >
-</button>
+{% if not (hideTrigger ?? false) %}
+    {% include '_partials/chatbot_trigger.html.twig' only %}
+{% endif %}
 
 {# Bulle de chat moderne #}
 <div
