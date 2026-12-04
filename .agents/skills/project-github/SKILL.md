@@ -5,7 +5,7 @@ description: Apply the Jira and GitHub conventions of symfonygnut06 when creatin
 
 # Project GitHub workflow
 
-Repository: `assognut06/symfonygnut06`. Paths below are relative to the repository root unless explicitly linked.
+Repository: `GNUT-06/symfonygnut06`. Paths below are relative to the repository root unless explicitly linked.
 
 ## Inspect the work
 
@@ -13,18 +13,18 @@ Repository: `assognut06/symfonygnut06`. Paths below are relative to the reposito
 - Reuse the configured GitHub integration. Use Git or an authenticated CLI for missing capabilities. Never display or commit credentials.
 - Infer the branch type and description from the ticket: functionality → `feature`, correction → `fix`, production emergency → `hotfix`, restructuring → `refactor`, documentation → `docs`, maintenance → `chore`, tests → `test`. Do not classify an ordinary correction as an emergency without supporting context.
 - Validate the proposed name with `git check-ref-format --branch`. For example, “Jira / GitHub Skills” becomes `jira-github-skills`. Ask only for genuinely missing information.
-- Fetch remote references when access is available before comparing `main` and `origin/main`. Report stale references or divergence; do not overwrite local work to hide it.
+- Fetch the configured remote before creating a work branch, then compare local `main` with that remote’s `main` (for example `origin/main` or `origine/main`). If fetching fails, do not create the branch from unverified remote references. Never overwrite local work to align the branches.
 - Before switching branches, inspect local changes and preserve their content and ownership. Use a separate worktree when needed. If the branch already exists, inspect and reuse it when it belongs to the same work instead of recreating it forcibly.
 
 ## Branch, commit and PR conventions
 
-- Tracking: https://gnut06-team.atlassian.net, project `GNUT06`. Code: `assognut06/symfonygnut06`.
+- Tracking: https://gnut06-team.atlassian.net, project `GNUT06`. Code: `GNUT-06/symfonygnut06`.
 - These rules start with `docs/GNUT06-153-jira-github-skills` and subsequent work. Do not rename existing branches or rewrite historical commits or PRs.
 - Read the existing Jira ticket, comments and acceptance criteria before working. Keep ticket, branch, commits and PR linked by the same key.
 - Branch format: `<type>/GNUT06-<number>-<short-description>`. Types: `feature`, `fix`, `hotfix`, `refactor`, `docs`, `chore`, `test`.
 - Use a positive ticket number, uppercase Jira key and lowercase ASCII description made of alphanumeric words separated by single hyphens. Transliterate accents, replace spaces with hyphens and remove unsafe punctuation; keep the description short and meaningful.
 - Examples: `feature/GNUT06-151-catalogue-evenements`, `fix/GNUT06-154-vulnerabilites-npm`, `hotfix/GNUT06-39-securite-webhook`, `refactor/GNUT06-153-workflow`, `docs/GNUT06-153-jira-github-skills`, `chore/GNUT06-153-controle-branches`, `test/GNUT06-153-conventions`. Examples do not authorize work on other tickets.
-- Create new work branches from the current local `main` HEAD. Inspect local changes and compare with `origin/main`; report divergence rather than resetting or silently changing the base. Never create from `develop`.
+- Before creating a work branch, local `main` must point to exactly the same commit as the freshly fetched remote `main` HEAD. Inspect and preserve local changes first. If local `main` is only behind, update it by fast-forward, then verify that both commit IDs match. If local `main` is ahead or has diverged, stop branch creation and report the discrepancy; do not reset or rewrite local history automatically. Create the work branch from local `main` only after this equality check succeeds. Never create from `develop`.
 - Standard work targets `develop` first, then a delivery PR promotes validated changes to `main`. Hotfixes target `main` first, followed by a backport PR to `develop`.
 - Existing workflows deploy development on merged PRs to `develop`, and production on merged PRs to `main` (including release tag creation). A merge is a deployment action: stay within the user's authorized scope.
 - Permanent branches `main` and `develop` are exempt from ticket naming. There is no active release branch convention; do not exempt arbitrary `release/*` branches.
@@ -65,7 +65,7 @@ Install the versioned hooks in each clone with `python3 .github/scripts/install_
 
 ```text
 Ticket: https://gnut06-team.atlassian.net/browse/GNUT06-153
-Branch creation base: main
+Branch creation base: local main, verified identical to the freshly fetched remote main HEAD
 Branch: docs/GNUT06-153-jira-github-skills
 Commit and PR title: docs(agents): define Jira and GitHub workflow [GNUT06-153]
 PR target: develop

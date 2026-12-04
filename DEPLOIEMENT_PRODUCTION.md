@@ -49,7 +49,7 @@ mysqldump -u username -p gnut06_prod > /var/backups/gnut06-db-$(date +%Y%m%d-%H%
 ### 3. **Récupération du code depuis GitHub**
 ```bash
 # Si c'est le premier déploiement
-git clone https://github.com/assognut06/symfonygnut06.git /var/www/gnut06.org
+git clone https://github.com/GNUT-06/symfonygnut06.git /var/www/gnut06.org
 
 # Si l'application existe déjà
 cd /var/www/gnut06.org
